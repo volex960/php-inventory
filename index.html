@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIZORA Inventory — سكربت PHP لإدارة مخزن صغير | VIZORA</title>
+<meta name="description" content="سكربت PHP لإدارة مخزن صغير: أصناف، حركات، تنبيه نقص، تقارير وتصدير CSV. بلا Composer وبلا MySQL — قاعدة بيانات SQLite واحدة. ٩٥٠ ج.م.">
+<meta name="theme-color" content="#0e1a1c">
+<style>
+:root{--ink:#0e1a1c;--ink2:#173033;--paper:#fff;--sand:#f2f5f3;--accent:#0f766e;--accent2:#0b5a54;--line:#dde5e1;--muted:#5b6b68}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;font-size:17px;line-height:1.8;direction:rtl;text-align:right}
+a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent2)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.head{background:var(--ink);color:#fff}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:70px}
+.brand{color:#fff;font-weight:700;font-size:20px}
+.brand span{display:block;font-size:11px;letter-spacing:3px;color:#9fb3af;font-weight:400}
+.head a.cta{background:var(--accent);color:#fff;padding:9px 18px;border-radius:999px;font-size:15px;font-weight:600}
+.hero{background:linear-gradient(160deg,#0e1a1c 0%,#173033 60%,#1f4448 100%);color:#fff;padding:62px 0 54px}
+.hero h1{font-size:39px;line-height:1.35;margin:0 0 16px}
+.hero p{color:#cfe0dc;font-size:18px;margin:0 0 24px;max-width:62ch}
+.pill{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 16px;font-size:14px;margin-bottom:18px}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 26px;border-radius:10px;font-weight:600}
+.btn.ghost{background:transparent;border:1px solid #3c5b57;color:#d8e8e4;margin-inline-start:10px}
+.price{display:inline-block;margin-top:22px;background:#08120f;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 18px;font-size:16px;color:#a7e3d6}
+.sec{padding:54px 0}
+.sec.alt{background:var(--sand)}
+h2{font-size:29px;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 26px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{color:var(--muted);margin:0;font-size:15.5px}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--sand);color:var(--accent2);font-weight:700;margin-bottom:12px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.shot figcaption{font-size:13px;color:var(--muted);padding:10px 14px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:12px 16px;border-bottom:1px solid var(--line);font-size:15.5px;text-align:right}
+th{background:var(--sand);font-weight:700;width:34%}
+ol,ul{padding-inline-start:22px}
+li{margin-bottom:8px}
+.note{background:#eef6f4;border:1px solid #c6e3dc;border-radius:12px;padding:14px 16px;color:#0b4f49;font-size:15px}
+.faq{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.faq dt{font-weight:700;margin-top:16px}
+.faq dd{margin:4px 0 0;color:var(--muted)}
+.foot{background:var(--ink);color:#c3d6d2;padding:34px 0;font-size:14.5px}
+.foot a{color:#c3d6d2}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.shots{grid-template-columns:1fr}.hero h1{font-size:30px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="head"><div class="wrap">
+<a class="brand" href="./">VIZORA Inventory<span>PHP INVENTORY SCRIPT</span></a>
+<a class="cta" href="demo/">جرّب السكربت</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<span class="pill">سكربت PHP · SQLite · بلا إطار عمل · عربي RTL</span>
+<h1>VIZORA Inventory — سكربت PHP لإدارة مخزن صغير</h1>
+<p>أصناف، حركات توريد وصرف، تنبيه نقص، تقارير، وتصدير CSV — كل ذلك في سكربت PHP واحد بلا Composer وبلا قاعدة بيانات تحتاج إعدادًا. البيانات في ملف SQLite واحد.</p>
+<a class="btn" href="demo/">افتح التجربة الحيّة</a>
+<a class="btn ghost" href="#install">التركيب</a>
+<div class="price">٩٥٠ ج.م (≈ ١٨ دولار) — حزمة واحدة · ترخيص استخدام لمشروع واحد</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>شكل السكربت</h2>
+<p class="lead">الصور من تشغيل حقيقي: نفس ملفات السكربت تعمل على PHP ٨٫٢ داخل المتصفح.</p>
+<div class="shots">
+<figure class="shot"><img src="store/screenshot-dashboard.png" alt="لوحة المخزن"><figcaption>لوحة المخزن: الأصناف، الوحدات، قيمة المخزن بالتكلفة وبالبيع، ثم الأصناف التي وصلت حد الطلب.</figcaption></figure>
+<figure class="shot"><img src="store/screenshot-products.png" alt="الأصناف"><figcaption>الأصناف: بحث بالاسم أو الكود أو التصنيف، وتصفية "تحت حد الطلب".</figcaption></figure>
+</div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>المزايا</h2>
+<p class="lead">ما يفعله السكربت فعلًا، بلا قائمة تسويقية.</p>
+<div class="grid">
+<article class="card"><div class="num">1</div><h3>لوحة مخزن</h3><p>أربعة أرقام تكفي: عدد الأصناف، الوحدات، قيمة المخزن بالتكلفة، وقيمته بالبيع.</p></article>
+<article class="card"><div class="num">2</div><h3>تنبيه نقص</h3><p>كل صنف له حد طلب، وما وصل إليه يظهر أولًا مع كمية الاقتراح.</p></article>
+<article class="card"><div class="num">3</div><h3>حركات بمعاملة واحدة</h3><p>التوريد يزيد والصرف ينقص، والكمية لا تصبح سالبة أبدًا.</p></article>
+<article class="card"><div class="num">4</div><h3>سجل حركات</h3><p>تصفية بالتاريخ والنوع والصنف، وآخر ٢٠٠ حركة في صفحة واحدة.</p></article>
+<article class="card"><div class="num">5</div><h3>تقارير</h3><p>قيمة المخزن حسب التصنيف، وحركة الوحدات داخل وخارج المخزن.</p></article>
+<article class="card"><div class="num">6</div><h3>تصدير CSV</h3><p>الأصناف والحركات بترميز يفتح عربيًا صحيحًا في Excel.</p></article>
+<article class="card"><div class="num">7</div><h3>حماية أساسية</h3><p>CSRF في كل نموذج، هاش كلمات المرور، كوكي جلسة HttpOnly، وقاعدة بيانات محمية من التحميل.</p></article>
+<article class="card"><div class="num">8</div><h3>بلا اعتماديات</h3><p>لا Composer، لا MySQL، لا مكتبات JS. ارفع الملفات وابدأ.</p></article>
+<article class="card"><div class="num">9</div><h3>عربي RTL على الجوال</h3><p>الواجهة كلها عربية وتعمل عند ٣٩٠px بلا تمرير أفقي.</p></article>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>المواصفات والسعر</h2>
+<p class="lead">حزمة واحدة بسعر واحد. لا باقة ثانية ولا فروق مخفية.</p>
+<table>
+<tr><th>السعر</th><td>٩٥٠ ج.م (≈ ١٨ دولار)</td></tr>
+<tr><th>ما تحصل عليه</th><td>ملفات السكربت كاملة + دليل التركيب بالعربية</td></tr>
+<tr><th>المتطلبات</th><td>PHP ٨٫٠+ · امتداد PDO SQLite</td></tr>
+<tr><th>قاعدة البيانات</th><td>ملف SQLite واحد يُنشأ تلقائيًا في <code>data/</code></td></tr>
+<tr><th>الحقوق</th><td>استخدام لمشروع واحد، تعديل حر، بلا إعادة بيع</td></tr>
+<tr><th>التحديثات</th><td>غير مشمولة</td></tr>
+<tr><th>الدعم</th><td>غير مشمول؛ أي دعم لاحق يُتفق عليه كتابةً</td></tr>
+</table>
+<p style="margin-top:18px"><strong>الترخيص:</strong> VIZORA Commercial License v1.0 — النص الكامل في <a href="https://github.com/volex960/php-inventory/blob/main/LICENSE.md">LICENSE.md</a>.</p>
+<p><strong>ملاحظة صريحة:</strong> كود السكربت منشور على GitHub بشكل عام. ما تشتريه هو الترخيص والملفات والدليل — لا الحصرية.</p>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>ما لا يفعله</h2>
+<p class="note">لا فواتير ولا مبيعات ولا حسابات عملاء: مخزن وحركات فقط. لا صلاحيات متعددة من الواجهة (حساب مدير واحد). لا باركود ولا طباعة ملصقات ولا ربط بأجهزة قارئ. ولا يضيف تحديثات مجدولة أو فترة دعم.</p>
+</div></section>
+
+<section class="sec" id="install"><div class="wrap">
+<h2>التركيب</h2>
+<ol>
+<li>ارفع الملفات إلى الاستضافة (مجلد <code>demo/</code> غير مطلوب).</li>
+<li>أعطِ مجلد <code>data/</code> صلاحية الكتابة.</li>
+<li>افتح الموقع وسجّل الدخول بحساب العرض <code>admin@demo.com</code> / <code>demo1234</code>.</li>
+<li>غيّر كلمة المرور، ثم اضبط <code>VIZORA_SEED_DEMO</code> على <code>false</code> واحذف <code>data/inventory.sqlite</code> لتبدأ فارغًا.</li>
+<li>على Nginx أضف منع الوصول إلى <code>/data/</code>، أو انقل ملف SQLite خارج مجلد الموقع.</li>
+</ol>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>الأسئلة الشائعة</h2>
+<dl class="faq">
+<dt>هل أحتاج قاعدة بيانات؟</dt><dd>لا. ملف SQLite يُنشأ تلقائيًا.</dd>
+<dt>هل يعمل على استضافة مشتركة؟</dt><dd>نعم، أي استضافة فيها PHP ٨٫٠+ و<code>pdo_sqlite</code>.</dd>
+<dt>هل يعمل على MySQL؟</dt><dd>يحتاج تعديلًا يدويًا موصوفًا في دليل التركيب، وغير مشمول.</dd>
+<dt>هل التحديثات مشمولة؟</dt><dd>لا. تُسلَّم الملفات كما هي وقت الشراء، وأي تحديث لاحق يُتفق عليه كتابةً.</dd>
+<dt>كيف أرى السكربت قبل الشراء؟</dt><dd>من زر "جرّب السكربت": يشغّل نفس ملفات السكربت على PHP حقيقي داخل متصفحك، ببيانات تجريبية.</dd>
+</dl>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<p style="margin:0 0 6px">VIZORA Inventory — سكربت PHP لإدارة مخزن · <a href="https://github.com/volex960/php-inventory">المستودع على GitHub</a> · <a href="https://github.com/volex960/php-inventory/blob/main/LICENSE.md">الترخيص</a></p>
+<p style="margin:0;font-size:13px">البيانات في التجربة خيالية وتعود لحالتها عند إعادة تحميل الصفحة.</p>
+</div></footer>
+</body>
+</html>
