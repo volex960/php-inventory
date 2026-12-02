@@ -76,3 +76,9 @@ tr:last-child td{border-bottom:0}
   th,td{padding:9px 8px}
   .page-head{flex-direction:column}
 }
+
+/* Narrow screens: let wide tables scroll instead of squeezing their columns. */
+@media (max-width:700px){
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  thead,tbody{display:table;width:100%;min-width:640px}
+}
