@@ -9,4 +9,4 @@ declare( strict_types = 1 );
 
 const VIZORA_APP_NAME = 'VIZORA Inventory';
 const VIZORA_DB_PATH  = __DIR__ . '/data/inventory.sqlite';
-const VIZORA_SEED_DEMO = true; // اقلبها إلى false قبل التشغيل الحقيقي، ثم احذف data/inventory.sqlite.
+const VIZORA_SEED_DEMO = false; // true تشغّل بيانات العرض فقط. في التثبيت الحقيقي تفضل false، وأول حساب إدارة تنشئه من شاشة الإعداد.

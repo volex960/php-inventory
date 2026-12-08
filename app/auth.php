@@ -67,3 +67,35 @@ function logout(): void {
 	$_SESSION = array();
 	session_destroy();
 }
+
+/**
+ * عدد حسابات الإدارة الموجودة.
+ *
+ * @param PDO $pdo Connection.
+ * @return int
+ */
+function vizora_users_count( PDO $pdo ): int {
+	try {
+		return (int) $pdo->query( 'SELECT COUNT(*) FROM users' )->fetchColumn();
+	} catch ( Throwable $e ) {
+		return 0;
+	}
+}
+
+/**
+ * ينشئ أول حساب إدارة فقط، ويرفض لو كان هناك حساب موجود.
+ *
+ * @param PDO    $pdo      Connection.
+ * @param string $email    Email.
+ * @param string $password Plain password.
+ * @param string $name     Display name.
+ * @return bool
+ */
+function vizora_create_first_user( PDO $pdo, string $email, string $password, string $name ): bool {
+	if ( vizora_users_count( $pdo ) > 0 ) {
+		return false;
+	}
+	$stmt = $pdo->prepare( 'INSERT INTO users ( email, pass_hash, name, created_at ) VALUES ( ?, ?, ?, ? )' );
+	$stmt->execute( array( $email, password_hash( $password, PASSWORD_DEFAULT ), $name, gmdate( 'Y-m-d H:i:s' ) ) );
+	return true;
+}

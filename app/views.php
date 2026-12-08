@@ -95,14 +95,55 @@ function view_login( string $error = '' ): void {
 	<p class="flash err"><?php echo e( $error ); ?></p>
 	<?php endif; ?>
 	<label>البريد الإلكتروني
-		<input type="email" name="email" value="admin@demo.com" required>
+		<input type="email" name="email" value="" required autocomplete="username">
 	</label>
 	<label>كلمة المرور
-		<input type="password" name="password" value="" required>
+		<input type="password" name="password" value="" required autocomplete="current-password">
 	</label>
 	<input type="hidden" name="csrf" value="<?php echo e( csrf_token() ); ?>">
 	<button type="submit">دخول</button>
-	<p class="hint">بيانات التجربة: <b>admin@demo.com</b> / <b>demo1234</b></p>
+</form>
+</body>
+</html>
+<?php
+}
+
+/**
+ * First-run setup screen: creates the only admin account.
+ *
+ * @param string $error Error message.
+ */
+function view_setup( string $error = '' ): void {
+	?>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنشاء حساب الإدارة — <?php echo e( VIZORA_APP_NAME ); ?></title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="login-body">
+<form class="login" method="post" action="index.php?r=setup">
+	<h1><?php echo e( VIZORA_APP_NAME ); ?></h1>
+	<p class="sub">أول تشغيل: أنشئ حساب الإدارة. هذه الشاشة تظهر مرة واحدة فقط ثم تختفي.</p>
+	<?php if ( $error ) : ?>
+	<p class="flash err"><?php echo e( $error ); ?></p>
+	<?php endif; ?>
+	<label>الاسم
+		<input type="text" name="name" value="" placeholder="مدير المخزن">
+	</label>
+	<label>البريد الإلكتروني
+		<input type="email" name="email" value="" required autocomplete="username">
+	</label>
+	<label>كلمة المرور (8 أحرف على الأقل)
+		<input type="password" name="password" value="" required minlength="8" autocomplete="new-password">
+	</label>
+	<label>تأكيد كلمة المرور
+		<input type="password" name="password_confirm" value="" required minlength="8" autocomplete="new-password">
+	</label>
+	<input type="hidden" name="csrf" value="<?php echo e( csrf_token() ); ?>">
+	<button type="submit">إنشاء الحساب والدخول</button>
 </form>
 </body>
 </html>
