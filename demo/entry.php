@@ -5,6 +5,8 @@
  * @package vizora-inventory
  */
 
+define( 'VIZORA_DEMO_MODE', true ); // بيانات العرض تُزرع هنا فقط.
+
 $req = json_decode( (string) file_get_contents( '/app/_req.json' ), true );
 $req = is_array( $req ) ? $req : array();
 

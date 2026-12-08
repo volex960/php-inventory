@@ -18,7 +18,7 @@ require __DIR__ . '/app/views.php';
 vizora_session();
 
 $pdo = vizora_db( VIZORA_DB_PATH );
-if ( VIZORA_SEED_DEMO ) {
+if ( VIZORA_SEED_DEMO || ( defined( 'VIZORA_DEMO_MODE' ) && VIZORA_DEMO_MODE ) ) {
 	vizora_seed( $pdo );
 }
 
